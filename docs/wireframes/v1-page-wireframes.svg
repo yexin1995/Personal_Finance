@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1270" viewBox="0 0 1500 1270" role="img" aria-labelledby="title desc">
+  <title id="title">个人财务助手 V1 页面线框图</title>
+  <desc id="desc">收支概览、交易记录、账单导入、分类管理和设置五个页面的低保真线框图。</desc>
+  <defs>
+    <style>
+      .page{fill:#fff;stroke:#707070;stroke-width:1.5}.line{fill:none;stroke:#888;stroke-width:1.2}.soft{fill:#f5f5f5;stroke:#aaa;stroke-width:1}.dash{fill:none;stroke:#aaa;stroke-width:1.2;stroke-dasharray:6 5}.txt{font:14px 'Microsoft YaHei',sans-serif;fill:#333}.small{font:12px 'Microsoft YaHei',sans-serif;fill:#555}.title{font:bold 19px 'Microsoft YaHei',sans-serif;fill:#222}.label{font:bold 15px 'Microsoft YaHei',sans-serif;fill:#333}.muted{font:12px 'Microsoft YaHei',sans-serif;fill:#888}
+    </style>
+  </defs>
+  <rect width="1500" height="1270" fill="#fafafa"/>
+  <text x="28" y="34" class="title">个人财务助手 V1 · 页面结构草图</text>
+  <text x="28" y="56" class="muted">灰阶线框：先确认页面和主要操作，视觉风格后续再定</text>
+
+  <!-- Dashboard -->
+  <g transform="translate(28,78)">
+    <text x="0" y="0" class="label">01 收支概览</text>
+    <rect x="0" y="14" width="700" height="370" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/>
+    <text x="14" y="39" class="txt">个人财务助手</text><text x="535" y="39" class="small">设置</text><rect x="590" y="22" width="96" height="23" rx="4" class="line"/><text x="603" y="38" class="small">导入账单</text>
+    <rect x="0" y="52" width="118" height="332" fill="#f7f7f7" stroke="#aaa"/>
+    <text x="12" y="79" class="small">⌄ 日常记账</text><text x="24" y="106" class="small">收支概览</text><text x="24" y="132" class="small">交易记录</text><text x="24" y="158" class="small">导入账单</text><text x="24" y="184" class="small">分类管理</text><text x="12" y="222" class="muted">┄ 资产管理*</text>
+    <text x="140" y="80" class="label">收支概览</text><text x="430" y="80" class="small">周　月　季　年　自定义</text>
+    <rect x="140" y="92" width="178" height="56" rx="5" class="line"/><rect x="326" y="92" width="178" height="56" rx="5" class="line"/><rect x="512" y="92" width="174" height="56" rx="5" class="line"/>
+    <text x="153" y="115" class="small">收入</text><text x="153" y="137" class="txt">¥ 0.00</text><text x="339" y="115" class="small">支出</text><text x="339" y="137" class="txt">¥ 0.00</text><text x="525" y="115" class="small">结余</text><text x="525" y="137" class="txt">¥ 0.00</text>
+    <rect x="140" y="160" width="344" height="142" rx="5" class="line"/><text x="153" y="180" class="small">收支趋势</text><path d="M160 275 L210 255 L260 265 L310 220 L360 238 L410 200 L465 215" class="line"/><path d="M160 285 L210 280 L260 255 L310 270 L360 250 L410 258 L465 235" class="dash"/>
+    <rect x="494" y="160" width="192" height="142" rx="5" class="line"/><text x="507" y="180" class="small">支出分类</text><text x="507" y="207" class="small">餐饮　██████  35%</text><text x="507" y="233" class="small">交通　████    24%</text><text x="507" y="259" class="small">居住　███     18%</text><text x="507" y="285" class="small">其他　██      23%</text>
+    <rect x="140" y="312" width="546" height="58" rx="5" class="line"/><rect x="350" y="327" width="124" height="28" rx="4" class="line"/><text x="370" y="346" class="small">AI 分析</text>
+  </g>
+
+  <!-- Transactions -->
+  <g transform="translate(772,78)">
+    <text x="0" y="0" class="label">02 交易记录</text>
+    <rect x="0" y="14" width="700" height="370" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="560" y="39" class="small">设置</text><rect x="590" y="22" width="96" height="23" rx="4" class="line"/><text x="603" y="38" class="small">导入账单</text>
+    <rect x="0" y="52" width="118" height="332" fill="#f7f7f7" stroke="#aaa"/><text x="12" y="79" class="small">⌄ 日常记账</text><text x="24" y="106" class="small">收支概览</text><text x="24" y="132" class="small">交易记录</text><text x="24" y="158" class="small">导入账单</text><text x="24" y="184" class="small">分类管理</text><text x="12" y="222" class="muted">┄ 资产管理*</text>
+    <text x="140" y="80" class="label">交易记录</text><rect x="448" y="62" width="112" height="27" rx="4" class="line"/><text x="462" y="81" class="small">已删除记录</text><rect x="580" y="62" width="106" height="27" rx="4" class="line"/><text x="596" y="81" class="small">＋ 手动记一笔</text>
+    <rect x="140" y="96" width="546" height="42" rx="4" class="soft"/><text x="152" y="122" class="small">日期范围⌄　分类⌄　收支⌄　来源⌄　搜索商户</text>
+    <text x="148" y="160" class="muted">日期</text><text x="205" y="160" class="muted">商户</text><text x="288" y="160" class="muted">说明</text><text x="367" y="160" class="muted">分类</text><text x="510" y="160" class="muted">来源</text><text x="612" y="160" class="muted">金额</text>
+    <path d="M140 169 H686 M140 211 H686 M140 253 H686 M140 295 H686 M140 337 H686" class="line"/>
+    <text x="148" y="195" class="small">12-03</text><text x="205" y="195" class="small">便利店</text><text x="288" y="195" class="small">买日用品</text><text x="367" y="195" class="small">购物·日用品</text><text x="510" y="195" class="small">微信</text><text x="612" y="195" class="small">-¥28.00</text>
+    <text x="148" y="237" class="small">12-02</text><text x="205" y="237" class="small">公司</text><text x="288" y="237" class="small">12 月工资</text><text x="367" y="237" class="small">收入·工资</text><text x="510" y="237" class="small">支付宝</text><text x="612" y="237" class="small">+¥8,000</text>
+    <text x="148" y="279" class="small">12-01</text><text x="205" y="279" class="small">地铁</text><text x="288" y="279" class="small">去公司</text><text x="367" y="279" class="small">交通·公交</text><text x="510" y="279" class="small">微信</text><text x="612" y="279" class="small">-¥6.00</text>
+    <text x="148" y="321" class="small">11-30</text><text x="205" y="321" class="small">房东</text><text x="288" y="321" class="small">12 月房租</text><text x="367" y="321" class="small">居住·房租</text><text x="510" y="321" class="small">手动</text><text x="612" y="321" class="small">-¥2,000</text>
+    <text x="152" y="362" class="muted">每页 20 ⌄（10/20/30/50/100）　‹ 上一页　1 / 12　下一页 ›</text>
+  </g>
+
+  <!-- Import -->
+  <g transform="translate(28,490)">
+    <text x="0" y="0" class="label">03 导入账单 · 预览确认</text>
+    <rect x="0" y="14" width="700" height="370" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="560" y="39" class="small">设置</text>
+    <text x="24" y="82" class="label">导入账单</text><text x="24" y="105" class="small">选择微信或支付宝导出的 CSV / XLSX 文件</text>
+    <rect x="24" y="117" width="652" height="50" rx="5" class="dash"/><text x="174" y="147" class="small">拖动文件到这里</text><text x="328" y="147" class="small">或</text><rect x="360" y="128" width="132" height="28" rx="4" class="line"/><text x="380" y="147" class="small">点击上传文件</text>
+    <text x="24" y="190" class="small">已解析 126 条　·　需确认 8 条　·　疑似重复 2 条</text><text x="24" y="198" class="muted">展开记录可编辑完整字段，与交易记录使用同一套字段</text>
+    <rect x="24" y="201" width="652" height="29" class="soft"/><text x="34" y="221" class="muted">日期</text><text x="86" y="221" class="muted">商户</text><text x="184" y="221" class="muted">说明</text><text x="292" y="221" class="muted">收支/金额</text><text x="395" y="221" class="muted">分类建议</text><text x="564" y="221" class="muted">提示</text>
+    <path d="M24 230 H676 M24 265 H676 M24 300 H676 M24 335 H676" class="line"/>
+    <text x="34" y="253" class="small">12-03</text><text x="86" y="253" class="small">咖啡店</text><text x="184" y="253" class="small">拿铁</text><text x="292" y="253" class="small">支出 ¥28</text><text x="395" y="253" class="small">餐饮⌄ / 饮品⌄</text><text x="564" y="253" class="small">新分类</text>
+    <text x="34" y="288" class="small">12-02</text><text x="86" y="288" class="small">某商户</text><text x="184" y="288" class="small">日用品</text><text x="292" y="288" class="small">支出 ¥56</text><text x="395" y="288" class="small">购物⌄ / 日用品⌄</text><text x="564" y="288" class="small">可能重复</text>
+    <text x="34" y="323" class="small">12-01</text><text x="86" y="323" class="small">商户 A</text><text x="184" y="323" class="small">退款原交易</text><text x="292" y="323" class="small">收入 ¥20</text><text x="395" y="323" class="small">退款⌄ / 退款⌄</text><text x="564" y="323" class="small">不计普通收支</text>
+    <text x="24" y="361" class="muted">底部固定操作：取消　　确认入账</text><rect x="548" y="343" width="128" height="27" rx="4" class="line"/><text x="574" y="362" class="small">确认入账</text>
+  </g>
+
+  <!-- Categories -->
+  <g transform="translate(772,490)">
+    <text x="0" y="0" class="label">04 分类管理</text>
+    <rect x="0" y="14" width="700" height="370" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="560" y="39" class="small">设置</text>
+    <text x="24" y="82" class="label">收支分类</text><rect x="566" y="62" width="110" height="27" rx="4" class="line"/><text x="584" y="81" class="small">＋ 新增分类</text>
+    <rect x="24" y="98" width="312" height="264" rx="5" class="line"/><text x="38" y="122" class="small">一级分类　　＋ 添加</text><path d="M24 132 H336 M24 170 H336 M24 208 H336 M24 246 H336 M24 284 H336 M24 322 H336" class="line"/>
+    <text x="40" y="156" class="small">⌄ 餐饮</text><text x="62" y="194" class="small">正餐　　外卖　　饮品</text><text x="40" y="232" class="small">› 交通</text><text x="40" y="270" class="small">› 居住</text><text x="40" y="308" class="small">› 购物</text><text x="40" y="346" class="small">› 收入</text>
+    <rect x="350" y="98" width="326" height="264" rx="5" class="line"/><text x="366" y="122" class="small">商户自动分类规则</text><rect x="566" y="108" width="94" height="23" rx="4" class="line"/><text x="579" y="124" class="muted">＋ 添加规则</text>
+    <path d="M350 138 H676 M350 182 H676 M350 226 H676 M350 270 H676 M350 314 H676" class="line"/><text x="366" y="165" class="small">便利店　→　购物 · 日用品</text><text x="366" y="209" class="small">地铁　　→　交通 · 公共交通</text><text x="366" y="253" class="small">咖啡　　→　餐饮 · 饮品</text><text x="366" y="297" class="small">不确定分类由 AI 建议</text><text x="366" y="341" class="muted">可编辑、停用规则；历史交易分类不自动改写</text>
+  </g>
+
+  <!-- Settings -->
+  <g transform="translate(400,890)">
+    <text x="0" y="0" class="label">05 设置</text>
+    <rect x="0" y="14" width="700" height="340" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="560" y="39" class="small">设置</text>
+    <text x="26" y="84" class="label">大模型 API 配置</text><text x="26" y="108" class="small">当前配置</text><rect x="180" y="90" width="300" height="28" rx="4" class="line"/><text x="194" y="109" class="small">DeepSeek API　⌄</text><rect x="490" y="90" width="160" height="28" rx="4" class="line"/><text x="515" y="109" class="small">＋ 新增配置</text>
+    <text x="26" y="148" class="small">API 地址</text><rect x="180" y="130" width="470" height="28" rx="4" class="line"/>
+    <text x="26" y="188" class="small">模型名称</text><rect x="180" y="170" width="470" height="28" rx="4" class="line"/>
+    <text x="26" y="228" class="small">API 密钥</text><rect x="180" y="210" width="470" height="28" rx="4" class="line"/><text x="194" y="229" class="muted">••••••••••（本地保存，不回显）</text>
+    <rect x="180" y="247" width="112" height="26" rx="4" class="line"/><text x="205" y="265" class="small">测试连接</text><rect x="302" y="247" width="112" height="26" rx="4" class="line"/><text x="327" y="265" class="small">保存设置</text>
+    <text x="26" y="300" class="small">本地备份</text><text x="180" y="300" class="small">自动每日备份 · 保留最近 30 份</text><rect x="430" y="282" width="100" height="26" rx="4" class="line"/><text x="448" y="300" class="small">立即备份</text><rect x="540" y="282" width="110" height="26" rx="4" class="line"/><text x="553" y="300" class="small">从备份恢复</text>
+    <text x="26" y="333" class="small">数据说明</text><text x="180" y="333" class="muted">账本留在本机；模型请求发送必要信息。</text>
+  </g>
+  <text x="28" y="1250" class="muted">* 虚线资产管理为后续一级入口，V1 暂不可进入；设置入口仅在右上角。导入确认与交易记录共用字段。</text>
+</svg>
