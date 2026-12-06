@@ -1,0 +1,41 @@
+# Local application data and credentials
+/api key deepseek.txt
+/.env
+/.env.*
+!/.env.example
+/app/data/
+/app/.env
+/app/.env.*
+!/app/.env.example
+/app/uploads/
+/app/logs/
+
+# Personal financial source data
+/bookkeeping/*
+!/bookkeeping/package.json
+!/bookkeeping/package-lock.json
+/bookkeeping/personal_ledger.csv
+/bookkeeping/rules/category_rules.csv
+/bookkeeping/imports/
+/bookkeeping/reports/
+/bookkeeping/transactions_to_confirm.csv
+/bookkeeping/duplicate_transactions_to_confirm.csv
+/bookkeeping/refund_records.csv
+/bookkeeping/transfer_records.csv
+/bookkeeping/archive/backups/
+/bookkeeping/archive/personal_ledger_backup*.csv
+
+# Runtime files
+**/node_modules/
+*.log
+Thumbs.db
+.DS_Store
+
+# Local finance assistant runtime data
+/app/data/
+/app/logs/
+/app/tmp/
+/app/.env
+/app/.env.*
+!/app/.env.example
+
