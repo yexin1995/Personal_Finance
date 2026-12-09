@@ -5,12 +5,20 @@
   let serviceAvailable = false;
   const transactionState = { page: 1, pageSize: 20 };
   let statisticsRequest = 0;
+  let overviewAmountsVisible = false;
 
   function renderRoute() {
     root.querySelector('.trend-panel')?.onpointerleave?.();
     const route = ui.resolveRoute(window.location.hash);
+    root.classList.toggle('asset-page', ['assets','asset-types','asset-history','asset-detail'].includes(route));
+    if (['assets','asset-types','asset-history','asset-detail'].includes(route)) {
+      document.querySelectorAll('.nav-item').forEach(link => link.classList.toggle('selected', link.dataset.route === route));
+      breadcrumb.textContent = '资产管理 / ' + ui.routeTitle(route);
+      window.AssetUi.mount(root, route);
+      return;
+    }
     root.innerHTML = ui.renderPage(route);
-    if (route === 'overview') root.innerHTML = renderOverviewPage();
+    if (route === 'overview') { overviewAmountsVisible = false; root.innerHTML = renderOverviewPage(); }
     if (route === 'transactions') root.innerHTML = renderTransactionsPage();
     if (route === 'categories') { root.querySelector('.page-heading .eyebrow')?.remove(); root.querySelector('.page-heading .muted')?.remove(); }
     if (route === 'import') root.innerHTML = renderImportPage();
@@ -30,7 +38,7 @@
     }));
     if (route === 'categories') loadCategoryManagement();
     if (route === 'transactions') loadTransactions();
-    if (route === 'overview') loadStatistics();
+    if (route === 'overview') { root.querySelector('#overview-visibility').onclick = () => { overviewAmountsVisible = !overviewAmountsVisible; const control = root.querySelector('#overview-visibility'); control.setAttribute('aria-pressed', String(overviewAmountsVisible)); control.setAttribute('aria-label', overviewAmountsVisible ? '隐藏金额' : '显示金额'); control.title = overviewAmountsVisible ? '隐藏金额' : '显示金额'; root.querySelector('#stats-content').hidden = true; loadStatistics(); }; loadStatistics(); }
     if (route === 'settings') loadModelManagement();
     if (route === 'import') { bindImportUpload(); }
     root.querySelectorAll('#add-transaction').forEach((button) => { button.addEventListener('click', () => openTransactionDialog()); });
@@ -38,6 +46,7 @@
   }
 
   function moneyText(minor, currency) {
+    if (ui.resolveRoute(window.location.hash) === 'overview' && !overviewAmountsVisible) return '****';
     const value = (Number(minor || 0) / 100).toFixed(2);
     return currency === 'CNY' ? `¥${value}` : `${currency} ${value}`;
   }
@@ -87,7 +96,7 @@
   }
 
   function renderOverviewPage() {
-    return `<div class="page-heading"><div><h1>收支概览</h1></div><div class="overview-actions"><button class="secondary-button" id="overview-import" type="button">导入</button><button class="secondary-button" id="stats-ai-analyze" type="button">AI 分析</button><button class="primary-button" id="add-transaction" type="button" disabled>+ 记一笔</button></div></div>
+    return `<div class="page-heading"><div><h1>收支概览</h1></div><div class="overview-actions"><button class="secondary-button amount-visibility-button" id="overview-visibility" type="button" aria-label="显示金额" aria-pressed="false" title="显示金额"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/><path class="visibility-slash" d="M3 21 21 3"/></svg></button><button class="secondary-button" id="overview-import" type="button">导入</button><button class="secondary-button" id="stats-ai-analyze" type="button">AI 分析</button><button class="primary-button" id="add-transaction" type="button" disabled>+ 记一笔</button></div></div>
       <section class="panel stats-controls"><label>统计维度<select id="stats-period"><option value="week">周</option><option value="month" selected>月</option><option value="quarter">季</option><option value="year">年</option></select></label><div class="month-range" id="stats-month-range"><button type="button" class="month-range-trigger" aria-expanded="false"><span id="stats-month-label"></span><span aria-hidden="true">▾</span></button><div class="month-range-popover month-picker-popover" hidden><div class="month-picker-header"><button class="icon-button" type="button" data-year-prev aria-label="上一年">‹</button><strong data-picker-year></strong><button class="icon-button" type="button" data-year-next aria-label="下一年">›</button></div><div class="month-picker-grid" data-month-grid></div><p class="month-picker-hint" data-range-hint>先选择开始月份，再选择结束月份</p></div><input id="stats-month-from" type="hidden"><input id="stats-month-to" type="hidden"></div><label>一级分类<select id="stats-category-l1"><option value="">全部</option></select></label><label>二级分类<select id="stats-category-l2" disabled><option value="">全部</option></select></label><button class="primary-button" id="stats-refresh" type="button">筛选</button><button class="secondary-button" id="stats-clear" type="button">清除筛选</button></section>
       <div id="stats-loading" class="stats-loading" role="status" aria-live="polite" hidden><span class="loading-spinner" aria-hidden="true"></span><span>正在加载统计</span></div><div id="stats-error" class="stats-error" role="alert" hidden></div><div id="stats-content" hidden></div>`;
   }
@@ -349,7 +358,7 @@
       const expenseDonuts=()=>{const active=expenseParents.find(x=>x.name===selectedExpenseParent)||expenseParents[0];if(!active)return '<div class="expense-dual-donuts"><div class="empty-state">暂无支出分类数据</div></div>';selectedExpenseParent=active.name;const children=new Map();for(const row of active.rows){const name=row.categoryL2||'未细分';const prior=children.get(name)||{label:name,categoryL1:active.name,categoryL2:row.categoryL2||'',categoryId:row.categoryId||'',expenseMinor:0};prior.expenseMinor+=Number(row.expenseMinor||0);children.set(name,prior);}const childRows=[...children.values()].sort((a,b)=>b.expenseMinor-a.expenseMinor);return '<div class="expense-dual-donuts"><div class="expense-ring-block"><span class="ring-caption">一级分类</span>'+donut(expenseParents.map(x=>({label:x.name,categoryL1:x.name,categoryId:x.categoryId,expenseMinor:x.value})),'expenseMinor',expenseParents.reduce((n,x)=>n+x.value,0),'parent')+'</div><div class="expense-ring-block child-ring-block"><span class="ring-caption">'+escapeHtml(active.name)+' · 二级分类</span>'+donut(childRows,'expenseMinor',active.value,'category')+'</div></div>';};
       const income=stats.categories.filter(x=>Number(x.incomeMinor)>0),expense=stats.categories.filter(x=>Number(x.expenseMinor)>0);
       content.querySelector('.trend-panel')?.onpointerleave?.();
-      content.innerHTML='<div class="summary-grid"><article class="summary-card summary-card--income"><i class="summary-card-art" aria-hidden="true"></i><span>收入</span><strong>'+escapeHtml(moneyText(stats.incomeMinor,'CNY'))+'</strong></article><article class="summary-card summary-card--expense"><i class="summary-card-art" aria-hidden="true"></i><span>支出</span><strong>'+escapeHtml(moneyText(stats.expenseMinor,'CNY'))+'</strong></article><article class="summary-card summary-card--balance"><i class="summary-card-art" aria-hidden="true"></i><span>结余</span><strong>'+escapeHtml(moneyText(stats.netMinor,'CNY'))+'</strong></article></div>'+renderTrendChart(stats.trend, maxTrend)+'<div class="stats-chart-grid"><section class="panel donut-panel"><h2>收入分类汇总</h2>'+'<div class="income-donut-layout">'+donut(income,'incomeMinor')+'</div>'+'</section><section class="panel donut-panel"><h2>支出分类汇总</h2>'+'<div id="expense-category-chart">'+expenseDonuts()+'</div>'+'</section></div>'+(stats.nonCny.length?'<section class="panel non-cny-panel"><h2>非人民币记录（单独展示，不折算）</h2>'+stats.nonCny.map(x=>'<div>'+escapeHtml(x.currency)+' 收入 '+(x.incomeMinor/100).toFixed(2)+' 支出 '+(x.expenseMinor/100).toFixed(2)+'</div>').join('')+'</section>':'');
+      content.innerHTML='<div class="summary-grid"><article class="summary-card summary-card--income"><i class="summary-card-art" aria-hidden="true"></i><span>收入</span><strong>'+escapeHtml(moneyText(stats.incomeMinor,'CNY'))+'</strong></article><article class="summary-card summary-card--expense"><i class="summary-card-art" aria-hidden="true"></i><span>支出</span><strong>'+escapeHtml(moneyText(stats.expenseMinor,'CNY'))+'</strong></article><article class="summary-card summary-card--balance"><i class="summary-card-art" aria-hidden="true"></i><span>结余</span><strong>'+escapeHtml(moneyText(stats.netMinor,'CNY'))+'</strong></article></div>'+renderTrendChart(stats.trend, maxTrend)+'<div class="stats-chart-grid"><section class="panel donut-panel"><h2>收入分类汇总</h2>'+'<div class="income-donut-layout">'+donut(income,'incomeMinor')+'</div>'+'</section><section class="panel donut-panel"><h2>支出分类汇总</h2>'+'<div id="expense-category-chart">'+expenseDonuts()+'</div>'+'</section></div>'+(stats.nonCny.length?'<section class="panel non-cny-panel"><h2>非人民币记录（单独展示，不折算）</h2>'+stats.nonCny.map(x=>'<div>'+escapeHtml(x.currency)+' 收入 '+escapeHtml(moneyText(x.incomeMinor,x.currency))+' 支出 '+escapeHtml(moneyText(x.expenseMinor,x.currency))+'</div>').join('')+'</section>':'');
       bindTrendTooltip(content.querySelector('.trend-panel'));
       content.hidden=false;loading.hidden=true;error.hidden=true;document.querySelector('#stats-ai-analyze').onclick=async e=>{const btn=e.currentTarget;const dialog=document.createElement('dialog');dialog.className='analysis-dialog';dialog.innerHTML='<div class="dialog-heading"><div><h2>AI 收支分析</h2><p class="muted">基于当前筛选范围生成</p></div><button class="icon-button" type="button" aria-label="关闭" data-close>×</button></div><div class="analysis-body" role="status" aria-live="polite">正在分析当前收支数据…</div>';document.body.append(dialog);dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();btn.disabled=true;try{const body={period:period.value,anchorDate:today,dateFrom,dateTo};if(selected)body.categoryIds=[selected];const result=await apiRequest('/api/ai/analyze',{method:'POST',body:JSON.stringify(body)});dialog.querySelector('.analysis-body').textContent=result.analysis;}catch(err){dialog.querySelector('.analysis-body').textContent='分析失败：'+err.message;dialog.querySelector('.analysis-body').classList.add('error');}finally{btn.disabled=false;}};
       const bindDonutActions=()=>{content.querySelectorAll('[data-donut-category]').forEach(el=>{if(el.dataset.donutRole==='parent'){const choose=()=>{selectedExpenseParent=el.dataset.donutL1;const target=content.querySelector('#expense-category-chart');if(target)target.innerHTML=expenseDonuts();bindDonutActions();};el.onclick=choose;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}};return;}const go=()=>{const id=el.dataset.donutCategory;localStorage.setItem('finance:transactionFilter',JSON.stringify({dateFrom:stats.range.dateFrom,dateTo:stats.range.dateTo,categoryIds:id?[id]:[],categoryL1Snapshot:id?'':el.dataset.donutL1,categoryL2Snapshot:id?'':el.dataset.donutL2}));window.location.hash='#/transactions';};el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};});};bindDonutActions();
@@ -1023,12 +1032,12 @@
     document.querySelectorAll('.primary-button').forEach((button) => { button.disabled = !serviceAvailable; });
   }
 
-  document.querySelector('.nav-group').addEventListener('click', (event) => {
-    const nav = document.querySelector('.nav-children');
+  document.querySelectorAll('.nav-group').forEach(group => group.addEventListener('click', (event) => {
+    const nav = group.nextElementSibling;
     const expanded = event.currentTarget.getAttribute('aria-expanded') === 'true';
     event.currentTarget.setAttribute('aria-expanded', String(!expanded));
     nav.hidden = expanded;
-  });
+  }));
   document.querySelector('#settings-button').addEventListener('click', () => { window.location.hash = '#/settings'; });
   window.addEventListener('hashchange', renderRoute);
   renderRoute();

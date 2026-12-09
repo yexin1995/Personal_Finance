@@ -1,5 +1,9 @@
 (function exposeFinanceUi(scope) {
   const pages = {
+    assets: { title: '资产概览', description: '维护资产和负债，查看每日确认快照。' },
+    'asset-types': { title: '类型管理', description: '维护资产与负债类型及项目。' },
+    'asset-history': { title: '历史快照', description: '查看每日确认的资产状态。' },
+    'asset-detail': { title: '快照详情', description: '查看历史项目金额。' },
     overview: { title: '收支概览', description: '按周期查看收入、支出和分类分布。' },
     transactions: { title: '交易记录', description: '查看、筛选和维护账本中的交易。' },
     import: { title: '导入账单', description: '导入微信或支付宝账单，并在确认后记入账本。' },

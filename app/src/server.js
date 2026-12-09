@@ -9,6 +9,7 @@ const { getStatistics } = require('./statistics-service');
 const { createModelConfigStore } = require('./model-config-service');
 const { createAiService } = require('./ai-service');
 const { createBackupService } = require('./backup-service');
+const assets = require('./asset-service');
 
 const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 const APP_ROOT = path.join(PROJECT_ROOT, 'app');
@@ -44,7 +45,7 @@ function createRequestHandler({ publicRoot, db, modelStore = null, fetchImpl = f
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
       const { user_version: schemaVersion } = activeDb.prepare('PRAGMA user_version').get();
       res.end(JSON.stringify({ ok: true, service: 'personal-finance-assistant', database: 'ready',
-        schemaVersion, normalizesImportDirection: true }));
+        schemaVersion, normalizesImportDirection: true, assetSnapshotDelete: true }));
       return;
     }
 
@@ -65,6 +66,21 @@ function createRequestHandler({ publicRoot, db, modelStore = null, fetchImpl = f
     if (pathname.startsWith('/api/')) {
       if (!db) return sendJson(res, 503, { error: 'database_unavailable' });
       try {
+        if (pathname.startsWith('/api/assets/')) {
+          const part = pathname.slice('/api/assets/'.length);
+          const query = Object.fromEntries(searchParams);
+          if (req.method === 'GET') {
+            const readers = { types: assets.types, items: assets.items, context: assets.context, overview: assets.overview, history: assets.history, trend: assets.trend };
+            if (Object.hasOwn(readers,part)) return sendJson(res, 200, ['history','trend'].includes(part) ? readers[part](db,query) : readers[part](db));
+            const detail = part.match(/^snapshots\/(\d+)$/);
+            if (detail) return sendJson(res,200,assets.detail(db,detail[1],query));
+          }
+          if (req.method === 'POST' && part === 'snapshots') return sendJson(res,201,assets.saveSnapshot(db,await readJson(req)));
+          const removeSnapshot = part.match(/^snapshots\/(\d+)$/);
+          if (req.method === 'DELETE' && removeSnapshot) return sendJson(res,200,assets.deleteSnapshot(db,removeSnapshot[1]));
+          const edit = part.match(/^(types|items)(?:\/(\d+))?$/);
+          if (edit && ((req.method === 'POST' && !edit[2]) || (req.method === 'PATCH' && edit[2]))) return sendJson(res,200,(edit[1] === 'types' ? assets.saveType : assets.saveItem)(db,await readJson(req),edit[2]));
+        }
         if (pathname === '/api/categories' && req.method === 'GET') return sendJson(res, 200, listCategories(db));
         if (pathname === '/api/categories' && req.method === 'POST') return sendJson(res, 201, createCategory(db, await readJson(req)));
         const categoryMatch = pathname.match(/^\/api\/categories\/(\d+)$/);
