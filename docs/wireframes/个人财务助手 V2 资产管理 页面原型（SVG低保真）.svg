@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2460" viewBox="0 0 1500 2460" role="img" aria-labelledby="title desc">
+  <title id="title">个人财务助手 V2 资产管理页面原型</title>
+  <desc id="desc">沿用 V1 页面结构的资产概览、历史快照、快照明细、类型管理、更新弹窗、覆盖确认弹窗、状态和点击流程。</desc>
+  <defs>
+    <style>
+      .bg{fill:#fafafa}.page{fill:#fff;stroke:#707070;stroke-width:1.5}.soft{fill:#f5f5f5;stroke:#aaa;stroke-width:1}.line{fill:none;stroke:#888;stroke-width:1.2}.dash{fill:none;stroke:#aaa;stroke-width:1.2;stroke-dasharray:6 5}.txt{font:14px 'Microsoft YaHei',sans-serif;fill:#333}.small{font:12px 'Microsoft YaHei',sans-serif;fill:#555}.title{font:bold 19px 'Microsoft YaHei',sans-serif;fill:#222}.label{font:bold 15px 'Microsoft YaHei',sans-serif;fill:#333}.muted{font:12px 'Microsoft YaHei',sans-serif;fill:#888}.tiny{font:11px 'Microsoft YaHei',sans-serif;fill:#666}.state{fill:#fffbe6;stroke:#c5b35a;stroke-width:1}.ok{fill:#eef8ee;stroke:#79a879;stroke-width:1}.err{fill:#fff0f0;stroke:#c88787;stroke-width:1}.accent{fill:#eeeeee;stroke:#777;stroke-width:1.2}.arrow{fill:none;stroke:#666;stroke-width:1.5;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#666"/></marker>
+  </defs>
+  <rect width="1500" height="2460" class="bg"/>
+  <text x="28" y="34" class="title">个人财务助手 V2 · 资产管理页面原型（SVG 低保真）</text>
+  <text x="28" y="57" class="muted">沿用 V1 灰阶线框、左侧导航、卡片和按钮结构；金额仅为示例，用于确认页面、状态和交互。</text>
+
+  <!-- P1 overview -->
+  <g transform="translate(28,82)">
+    <text x="0" y="0" class="label">01 资产概览</text>
+    <rect x="0" y="14" width="700" height="400" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="535" y="39" class="small">设置</text><rect x="570" y="22" width="116" height="23" rx="4" class="line"/><text x="602" y="38" class="small">更新资产</text>
+    <rect x="0" y="52" width="118" height="362" fill="#f7f7f7" stroke="#aaa"/><text x="12" y="79" class="small">⌄ 日常记账</text><text x="24" y="106" class="small">收支概览</text><text x="24" y="132" class="small">交易记录</text><text x="24" y="158" class="small">分类管理</text><text x="12" y="205" class="small">⌄ 资产管理</text><text x="24" y="232" class="small">资产概览</text><text x="24" y="258" class="small">类型管理</text>
+    <text x="140" y="80" class="label">资产概览</text><text x="524" y="80" class="small">币种 [CNY⌄]</text>
+    <rect x="140" y="92" width="174" height="56" rx="5" class="line"/><rect x="322" y="92" width="174" height="56" rx="5" class="line"/><rect x="504" y="92" width="182" height="56" rx="5" class="line"/>
+    <text x="153" y="115" class="small">总资产　›</text><text x="153" y="137" class="txt">¥ 92,000</text><text x="335" y="115" class="small">总负债　›</text><text x="335" y="137" class="txt">-¥ 6,000</text><text x="517" y="115" class="small">净资产</text><text x="517" y="137" class="txt">¥ 86,000</text>
+    <rect x="140" y="160" width="546" height="130" rx="5" class="line"/><text x="153" y="180" class="small">资产结构　　[总资产已选] [总负债可切换]</text>
+    <circle cx="205" cy="234" r="38" class="line"/><circle cx="205" cy="234" r="20" class="line"/><path d="M205 196 A38 38 0 0 1 242 227" stroke="#555" stroke-width="5" fill="none"/><text x="184" y="238" class="tiny">92,000</text>
+    <text x="251" y="211" class="tiny">● 银行存款 ¥50,000 54%</text><text x="251" y="232" class="tiny">○ 投资 ¥30,000 33%</text><text x="251" y="253" class="tiny">○ 贵金属 ¥10,000 11%</text><text x="251" y="274" class="tiny">○ 其他 ¥2,000 2%</text>
+    <text x="445" y="238" class="small">→</text><circle cx="514" cy="234" r="38" class="line"/><circle cx="514" cy="234" r="20" class="line"/><path d="M514 196 A38 38 0 0 1 550 246" stroke="#555" stroke-width="5" fill="none"/><text x="494" y="238" class="tiny">50,000</text>
+    <text x="561" y="220" class="tiny">招行 35k / 70%</text><text x="561" y="249" class="tiny">工行 15k / 30%</text>
+    <rect x="140" y="302" width="546" height="96" rx="5" class="line"/><text x="153" y="320" class="small">历史趋势　币种 [CNY⌄] 月份 [开始]—[结束]　[历史快照 ›]</text>
+    <text x="153" y="338" class="tiny">━━ 净资产　┄┄ 银行存款　━━ 投资（已选）　┄┄ 贵金属　[类型选择⌄]</text>
+    <path d="M160 382 L220 366 L280 375 L340 342 L400 350 L460 320 L520 334 L580 315 L650 320" stroke="#aaa" stroke-width="1.5" fill="none"/><path d="M160 385 L220 380 L280 372 L340 367 L400 363 L460 353 L520 348 L580 345 L650 340" stroke="#bbb" stroke-width="1.2" stroke-dasharray="6 5" fill="none"/><path d="M160 390 L220 388 L280 383 L340 380 L400 376 L460 370 L520 369 L580 361 L650 357" stroke="#555" stroke-width="2.5" fill="none"/><path d="M160 394 L220 393 L280 390 L340 390 L400 388 L460 386 L520 384 L580 382 L650 380" stroke="#bbb" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
+  </g>
+
+  <!-- Update modal -->
+  <g transform="translate(772,82)">
+    <text x="0" y="0" class="label">02 更新资产弹窗（从概览右上角打开）</text>
+    <rect x="0" y="14" width="700" height="400" rx="8" class="page"/>
+    <rect x="28" y="28" width="644" height="371" rx="7" class="soft"/><text x="44" y="56" class="label">更新资产</text><text x="647" y="56" class="txt">×</text>
+    <rect x="560" y="64" width="96" height="24" rx="4" class="line"/><text x="575" y="81" class="tiny">＋ 新增项目</text>
+    <path d="M44 99 H656" class="line"/><text x="44" y="119" class="small">资产</text>
+    <text x="54" y="145" class="small">现金　日常现金</text><rect x="400" y="127" width="160" height="24" rx="3" class="page"/><text x="414" y="144" class="tiny">2,000.00 CNY</text>
+    <text x="54" y="176" class="small">银行存款　招商银行</text><rect x="400" y="158" width="160" height="24" rx="3" class="page"/><text x="414" y="175" class="tiny">50,000.00 CNY</text>
+    <text x="54" y="207" class="small">投资　基金账户</text><rect x="400" y="189" width="160" height="24" rx="3" class="page"/><text x="414" y="206" class="tiny">30,000.00 CNY</text>
+    <text x="54" y="238" class="small">贵金属　黄金</text><rect x="400" y="220" width="160" height="24" rx="3" class="page"/><text x="414" y="237" class="tiny">10,000.00 CNY</text>
+    <path d="M44 252 H656" class="line"/><text x="44" y="272" class="small">负债</text>
+    <text x="54" y="299" class="small">信用卡　招商银行信用卡</text><rect x="400" y="281" width="160" height="24" rx="3" class="page"/><text x="414" y="298" class="tiny">-5,000.00 CNY</text>
+    <text x="54" y="329" class="small">支付宝花呗　花呗</text><rect x="400" y="311" width="160" height="24" rx="3" class="page"/><text x="414" y="328" class="tiny">-1,000.00 CNY</text>
+    <rect x="478" y="364" width="80" height="25" rx="4" class="page"/><text x="501" y="381" class="small">取消</text><rect x="568" y="364" width="88" height="25" rx="4" class="accent"/><text x="598" y="381" class="small">保存</text>
+  </g>
+
+  <!-- P3 history -->
+  <g transform="translate(28,542)">
+    <text x="0" y="0" class="label">03 历史快照</text>
+    <rect x="0" y="14" width="700" height="400" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="560" y="39" class="small">设置</text>
+    <text x="24" y="82" class="label">历史快照</text><rect x="24" y="96" width="652" height="45" rx="4" class="soft"/><text x="36" y="123" class="small">月份范围 [2026-01] — [2026-12]　　　　 [查询] [清除筛选]</text>
+    <rect x="24" y="177" width="652" height="28" class="soft"/><text x="36" y="196" class="muted">日期　　　最后保存　　　CNY总资产　 CNY总负债　 CNY净资产　　　操作</text>
+    <path d="M24 205 H676 M24 246 H676 M24 287 H676 M24 328 H676" class="line"/><text x="36" y="230" class="small">2026-12-07　18:30　¥92,000　-¥6,000　¥86,000　查看明细 ›</text><text x="36" y="271" class="small">2026-12-06　20:10　¥90,000　-¥6,500　¥83,500　查看明细 ›</text><text x="36" y="312" class="small">2026-12-05　19:05　¥88,000　-¥6,000　¥82,000　查看明细 ›</text><text x="36" y="382" class="muted">每页 20 ⌄　　‹ 上一页　1 / 3　下一页 ›</text>
+  </g>
+
+  <!-- Snapshot detail -->
+  <g transform="translate(772,542)">
+    <text x="0" y="0" class="label">04 快照明细页（独立页面）</text>
+    <rect x="0" y="14" width="700" height="400" rx="8" class="page"/>
+    <rect x="0" y="14" width="700" height="38" class="soft"/><text x="14" y="39" class="txt">个人财务助手</text><text x="560" y="39" class="small">设置</text>
+    <text x="24" y="82" class="label">快照明细</text><rect x="552" y="62" width="124" height="27" rx="4" class="line"/><text x="565" y="80" class="tiny">返回快照列表</text>
+    <text x="24" y="111" class="small">快照日期 2026-12-07　最后保存 18:30</text>
+    <rect x="24" y="122" width="652" height="56" rx="4" class="soft"/><text x="36" y="144" class="small">月份范围 [2026-01]—[2026-12]　类型 [全部⌄]</text><text x="36" y="165" class="small">项目 [全部⌄]　币种 [CNY⌄]　[查询] [清除]</text>
+    <rect x="24" y="189" width="652" height="34" rx="4" class="line"/><text x="36" y="211" class="small">当日 CNY：资产 ¥92,000　负债 -¥6,000　净资产 ¥86,000</text>
+    <rect x="24" y="234" width="652" height="25" class="soft"/><text x="36" y="251" class="muted">日期　　　　 资产/负债　　类型　　　 项目　　　　　 金额</text>
+    <path d="M24 259 H676 M24 294 H676 M24 329 H676 M24 364 H676" class="line"/>
+    <text x="36" y="282" class="tiny">12-07　　　 资产　　　　 银行存款　 招商银行　　　 ¥50,000</text>
+    <text x="36" y="317" class="tiny">12-07　　　 资产　　　　 投资　　　 基金账户　　　 ¥30,000</text>
+    <text x="36" y="352" class="tiny">12-07　　　 负债　　　　 信用卡　　 招行信用卡　　 -¥5,000</text>
+  </g>
+
+  <!-- Type management and states -->
+  <g transform="translate(28,1002)">
+    <text x="0" y="0" class="label">05 类型管理（参照 V1 分类管理：可展开的树形分组）</text>
+    <rect x="0" y="14" width="700" height="270" rx="8" class="page"/>
+    <text x="20" y="43" class="label">类型管理</text><rect x="572" y="25" width="108" height="25" rx="4" class="line"/><text x="586" y="43" class="tiny">＋ 新增类型</text>
+    <rect x="20" y="62" width="660" height="203" rx="5" class="line"/><text x="36" y="82" class="small">资产类型　　　　　　　　　　　　项目数　状态　　操作</text>
+    <path d="M20 91H680 M20 128H680 M20 164H680 M20 200H680 M20 236H680" class="line"/>
+    <text x="36" y="116" class="small">⌄ 银行存款　　　　　　　　　　　2　　启用　编辑 停用</text>
+    <text x="56" y="152" class="small">招商银行 ¥35,000　工商银行 ¥15,000</text>
+    <text x="36" y="188" class="small">› 投资　　　　　　　　　　　　　2　　启用　编辑 停用</text>
+    <text x="36" y="224" class="small">负债类型</text>
+    <text x="36" y="255" class="small">› 信用卡　　　 › 支付宝花呗　　　　　启用　编辑 停用</text>
+    <text x="744" y="0" class="label">06 关键页面状态</text>
+    <rect x="744" y="14" width="700" height="270" rx="8" class="page"/>
+    <rect x="760" y="32" width="320" height="57" rx="5" class="state"/><text x="775" y="54" class="small">加载中 / 保存中</text><text x="775" y="75" class="tiny">显示进度；保存时禁用重复提交</text>
+    <rect x="1094" y="32" width="333" height="57" rx="5" class="soft"/><text x="1109" y="54" class="small">无项目 / 无历史快照</text><text x="1109" y="75" class="tiny">提供新增项目或打开更新弹窗入口</text>
+    <rect x="760" y="103" width="320" height="57" rx="5" class="soft"/><text x="775" y="125" class="small">筛选无结果</text><text x="775" y="146" class="tiny">显示清除筛选入口</text>
+    <rect x="1094" y="103" width="333" height="57" rx="5" class="err"/><text x="1109" y="125" class="small">校验失败 / 请求失败</text><text x="1109" y="146" class="tiny">保留输入，显示错误和重试</text>
+    <rect x="760" y="174" width="667" height="88" rx="5" class="soft"/><text x="775" y="193" class="small">点击总负债后的结构态</text>
+    <circle cx="835" cy="226" r="25" class="line"/><circle cx="835" cy="226" r="12" class="line"/><path d="M835 201 A25 25 0 0 1 858 235" stroke="#555" stroke-width="3" fill="none"/>
+    <text x="868" y="228" class="tiny">信用卡 -¥5,000 / 83%　→</text>
+    <circle cx="1103" cy="226" r="25" class="line"/><circle cx="1103" cy="226" r="12" class="line"/><path d="M1103 201 A25 25 0 0 1 1126 235" stroke="#555" stroke-width="3" fill="none"/>
+    <text x="1140" y="228" class="tiny">招行信用卡 -¥5,000 / 100%</text>
+  </g>
+
+  <!-- Confirmation and form modal states -->
+  <g transform="translate(28,1320)">
+    <text x="0" y="0" class="label">07 今日快照覆盖的二次确认弹窗</text>
+    <rect x="0" y="14" width="700" height="330" rx="8" class="page"/><rect x="158" y="62" width="385" height="230" rx="8" class="soft"/>
+    <text x="180" y="96" class="label">确认覆盖今日快照</text>
+    <text x="180" y="146" class="txt">今日快照已存在，保存后将覆盖历史数据</text>
+    <rect x="355" y="236" width="79" height="28" rx="4" class="page"/><text x="377" y="255" class="small">取消</text>
+    <rect x="444" y="236" width="79" height="28" rx="4" class="accent"/><text x="468" y="255" class="small">保存</text>
+    <text x="744" y="0" class="label">08 新增 / 编辑项目与类型</text>
+    <rect x="744" y="14" width="700" height="330" rx="8" class="page"/>
+    <text x="762" y="46" class="small">新增 / 编辑项目弹窗（沿用 V1 表单样式）</text>
+    <text x="762" y="79" class="small">资产/负债 [选择]　类型 [选择]　项目名称 [输入]</text>
+    <text x="762" y="111" class="small">币种 [CNY]　当前金额 [输入]　备注 [输入]</text>
+    <rect x="1184" y="122" width="96" height="26" rx="4" class="accent"/><text x="1217" y="140" class="small">保存</text>
+    <path d="M762 167 H1424" class="line"/>
+    <text x="762" y="199" class="small">新增 / 编辑类型（沿用 V1 分类表单样式）</text>
+    <text x="762" y="231" class="small">资产/负债 [选择]　类型名称 [输入]</text>
+    <rect x="1184" y="240" width="96" height="26" rx="4" class="accent"/><text x="1217" y="258" class="small">保存</text>
+    <text x="762" y="299" class="tiny">校验失败 / 重名 / 保存中 / 成功 / 失败均复用 V1 反馈模式</text>
+  </g>
+
+  <!-- flow -->
+  <g transform="translate(28,1710)">
+    <text x="0" y="0" class="label">09 页面点击流程图</text>
+    <rect x="0" y="14" width="1444" height="690" rx="8" class="page"/>
+    <rect x="30" y="48" width="160" height="42" rx="5" class="accent"/><text x="74" y="75" class="small">资产概览</text>
+    <rect x="310" y="48" width="210" height="42" rx="5" class="soft"/><text x="365" y="75" class="small">更新资产弹窗</text>
+    <rect x="650" y="48" width="210" height="42" rx="5" class="state"/><text x="681" y="75" class="small">今日已有快照？</text>
+    <rect x="1000" y="48" width="210" height="42" rx="5" class="soft"/><text x="1032" y="75" class="small">覆盖确认弹窗</text>
+    <path d="M190 69H310 M520 69H650 M860 69H1000" class="arrow"/><text x="201" y="53" class="tiny">右上角入口</text><text x="552" y="53" class="tiny">点击保存</text><text x="907" y="53" class="tiny">是</text>
+    <rect x="1000" y="157" width="270" height="42" rx="5" class="ok"/><text x="1025" y="184" class="small">保存 → 关闭弹窗 → 刷新数据</text>
+    <path d="M1105 90V157 M755 90V157H1000" class="arrow"/><text x="800" y="144" class="tiny">否：直接保存</text>
+    <rect x="30" y="260" width="160" height="42" rx="5" class="accent"/><text x="74" y="287" class="small">历史快照</text>
+    <rect x="310" y="260" width="210" height="42" rx="5" class="soft"/><text x="345" y="287" class="small">月份范围筛选列表</text>
+    <rect x="650" y="260" width="210" height="42" rx="5" class="soft"/><text x="684" y="287" class="small">独立快照明细页</text>
+    <rect x="1000" y="260" width="240" height="42" rx="5" class="soft"/><text x="1024" y="287" class="small">月份 / 类型 / 项目筛选</text>
+    <path d="M190 281H310 M520 281H650 M860 281H1000" class="arrow"/><text x="548" y="265" class="tiny">查看明细</text>
+    <rect x="30" y="390" width="160" height="42" rx="5" class="accent"/><text x="75" y="417" class="small">类型管理</text>
+    <rect x="310" y="390" width="210" height="42" rx="5" class="soft"/><text x="342" y="417" class="small">展开类型 / 查看项目</text>
+    <rect x="650" y="390" width="210" height="42" rx="5" class="soft"/><text x="676" y="417" class="small">新增 / 编辑 / 启停</text>
+    <path d="M190 411H310 M520 411H650" class="arrow"/>
+    <rect x="30" y="510" width="1310" height="96" rx="5" class="soft"/>
+    <text x="48" y="541" class="small">点击总资产 / 总负债 → 对应类型与项目双圆环；点击类型扇区 → 联动项目圆环；净资产不响应点击。</text>
+    <text x="48" y="570" class="small">趋势选中类型 → 仅高亮该线，其余线保留并变灰；历史快照从概览趋势区进入。</text>
+  </g>
+
+  <text x="28" y="2418" class="muted">V2 低保真原型：4 个页面、2 个核心弹窗、关键状态和点击流程。确认后再进入开发。</text>
+ <text x="28" y="2390" class="muted">规则补充：自然日唯一快照；无项目不保存，全零项目可保存；负债输入正数并按负数存储；仅保存成功后更新当前金额。</text><text x="28" y="2390" class="muted">确认规则：每天唯一快照；无项目不可保存，全零项目可保存；负债输入正数并按负数存储；仅保存成功后更新金额。点击资产/负债总览卡片切换对应类型与项目两层圆环。</text></svg>
+
+
+
+
+
+

@@ -40,7 +40,7 @@ test('request handler serves health and app shell, configured for loopback only'
     const health = await request(handler, 'GET', '/api/health');
     assert.equal(health.status, 200);
     assert.deepEqual(JSON.parse(health.body), {
-      ok: true, service: 'personal-finance-assistant', database: 'ready', schemaVersion: 6, normalizesImportDirection: true,
+      ok: true, service: 'personal-finance-assistant', database: 'ready', schemaVersion: 7, normalizesImportDirection: true, assetSnapshotDelete: true,
     });
     const page = await request(handler, 'GET', '/');
     assert.equal(page.status, 200);
@@ -90,7 +90,7 @@ test('SQLite schema migration is versioned and data survives reopen', () => {
   const dbPath = path.join(root, 'data', 'finance.sqlite');
   try {
     let db = openDatabase(dbPath);
-    assert.equal(Number(db.prepare('PRAGMA user_version').get().user_version), 6);
+    assert.equal(Number(db.prepare('PRAGMA user_version').get().user_version), 7);
     db.prepare('INSERT INTO app_meta(key,value) VALUES(?,?)').run('probe', 'kept');
     db.close();
     db = openDatabase(dbPath);

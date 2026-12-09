@@ -8,7 +8,7 @@
     "start": "node app/src/server.js",
     "setup:imports": "npm ci --prefix bookkeeping",
     "test": "node --test",
-    "check": "node --check app/src/server.js && node --check app/src/database.js && node --check app/src/category-service.js && node --check app/src/legacy-migration.js && node --check app/src/transaction-service.js && node --check app/src/csv.js && node --check app/src/import-parser.js && node --check app/src/import-service.js && node --check app/src/statistics-service.js && node --check app/src/model-config-service.js && node --check app/src/secret-protector.js && node --check app/src/llm-client.js && node --check app/src/ai-service.js && node --check app/src/backup-service.js && node --check app/public/ui-shell.js && node --check app/public/app.js"
+    "check": "node --check app/src/server.js && node --check app/src/database.js && node --check app/src/category-service.js && node --check app/src/legacy-migration.js && node --check app/src/transaction-service.js && node --check app/src/csv.js && node --check app/src/import-parser.js && node --check app/src/import-service.js && node --check app/src/statistics-service.js && node --check app/src/model-config-service.js && node --check app/src/secret-protector.js && node --check app/src/llm-client.js && node --check app/src/ai-service.js && node --check app/src/backup-service.js && node --check app/public/ui-shell.js && node --check app/public/app.js && node --check app/src/asset-service.js && node --check app/public/assets.js"
   },
   "engines": {
     "node": ">=22.5.0"

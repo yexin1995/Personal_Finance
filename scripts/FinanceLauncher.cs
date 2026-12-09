@@ -116,7 +116,9 @@ internal static class FinanceLauncher
         if (!Regex.IsMatch(body, "\"service\"\\s*:\\s*\"personal-finance-assistant\""))
             throw new InvalidOperationException("端口 4173 已被其他服务占用。");
         if (!Regex.IsMatch(body, "\"normalizesImportDirection\"\\s*:\\s*true"))
-            throw new InvalidOperationException("旧版记账服务仍在运行。请关闭原来的启动窗口，再双击本程序。");
+            throw new InvalidOperationException("旧版记账服务仍占用 4173 端口。请在任务管理器中结束该端口对应的 node.exe 进程，再双击本程序。");
+        if (!Regex.IsMatch(body, "\"assetSnapshotDelete\"\\s*:\\s*true"))
+            throw new InvalidOperationException("旧版记账服务仍占用 4173 端口，尚不支持删除历史快照。这个服务可能在后台隐藏运行。请先结束占用 4173 端口的 node.exe 进程，再双击本程序。");
         return true;
     }
 

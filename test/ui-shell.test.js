@@ -9,8 +9,9 @@ test('all V1 pages resolve and render, unknown routes fall back to overview', ()
     assert.equal(ui.resolveRoute(`#/${route}`), route);
     assert.match(ui.renderPage(route), /page-heading/);
   }
-  assert.equal(ui.resolveRoute('#/assets'), 'overview');
-  assert.match(ui.renderPage('assets'), /收支概览/);
+  assert.equal(ui.resolveRoute('#/assets'), 'assets');
+  assert.equal(ui.routeTitle('assets'), '资产概览');
+  assert.equal(ui.resolveRoute('#/unknown'), 'overview');
 });
 
 test('navigation hierarchy and settings location match the confirmed design', () => {
@@ -18,7 +19,9 @@ test('navigation hierarchy and settings location match the confirmed design', ()
   assert.match(html, /日常记账/);
   for (const route of ['overview', 'transactions', 'categories']) assert.match(html, new RegExp(`data-route="${route}"`));
   assert.match(html, /id="settings-button"/);
-  assert.doesNotMatch(html, /资产管理/);
+  assert.match(html, /资产管理/);
+  assert.match(html, /data-route="asset-types"/);
+  assert.doesNotMatch(html, /data-route="asset-history"/);
   assert.doesNotMatch(html, /设置按钮|左下角设置/);
 });
 

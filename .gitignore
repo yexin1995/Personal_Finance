@@ -39,3 +39,10 @@ Thumbs.db
 /app/.env.*
 !/app/.env.example
 
+# Local asset import review and one-off script referencing private source files
+/docs/资产历史导入核对清单.md
+/scripts/import-asset-history.js
+
+# Locally compiled launcher
+/启动个人财务助手.exe
+
